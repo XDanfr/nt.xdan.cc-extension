@@ -1,10 +1,27 @@
 # nt.xdan.cc New Tab
 
-A Chrome and Firefox extension that replaces the new tab page with [nt.xdan.cc](https://nt.xdan.cc), a clean, customisable Material 3 Expressive start page.
+A Chrome and Firefox extension that replaces the new tab page with [nt.xdan.cc](https://nt.xdan.cc), a customisable Material 3 Expressive start page.
 
-The page is bundled into the extension from the [nt.xdan.cc repo](https://github.com/XDanfr/nt.xdan.cc) (the `site` submodule), so it opens instantly and works offline. Offline, shortcut icons fall back to letters, and anything that needs the internet (searching, suggestions, fonts other than Outfit) waits until you're back online.
+The page is bundled into the extension from the [nt.xdan.cc repo](https://github.com/XDanfr/nt.xdan.cc) (the `site` submodule), so it opens instantly and works offline. Offline, shortcut icons fall back to letters, and anything that needs the internet (searching, suggestions, optional weather, fonts other than Outfit) waits until you're back online.
 
-It collects no data and asks for no permissions at install. Turning on search suggestions asks for access to `suggestqueries.google.com`, which receives what you type. Settings are stored by the extension, separately from nt.xdan.cc in the browser; use **Make it yours → Export / Import** to copy them across.
+## What's new in v1.1.0
+
+- **Dynamic Axis palettes & MCU 2025 variants** — expressive Material Color Utilities schemes with custom seed colours and contrast controls.
+- **Automatic wallpaper colour extraction** — derives a matching Material 3 palette directly from your chosen background image.
+- **12 morphing M3E clock shapes** — click or auto-morph on the minute across expressive shapes, plus digital & analogue styles.
+- **Widgets & World Clocks** — built-in Focus timer, Scratchpad, Daily Tasks, optional Open-Meteo weather badge, and multi-timezone World Clocks.
+- **`Ctrl/Cmd+K` Command Palette** — jump to shortcuts, toggle widgets, cycle clock shapes, switch themes, and run actions from the keyboard.
+- **Shortcut folders & `Alt+1..9` quick launch** — group shortcuts by folder and open top items instantly with keyboard shortcuts.
+- **Shareable theme codes** — export, import, and share your visual theme setup in one compact code.
+
+## Privacy & Permissions
+
+It collects no data and asks for no permissions at install. Optional host permissions are only used when you opt in to network features:
+
+- `suggestqueries.google.com` — live search suggestions (receives what you type when enabled).
+- `api.open-meteo.com` & `geocoding-api.open-meteo.com` — optional privacy-first weather badge (only queried when enabled).
+
+Settings are stored by the extension, separately from nt.xdan.cc in the browser; use **Make it yours → Export / Import** (or shareable theme codes) to copy them across.
 
 ## Package
 
@@ -14,7 +31,7 @@ cd nt.xdan.cc-extension
 npm run package
 ```
 
-The script builds the page from `site/` (installing its dependencies the first time), adds the manifest and icons, and writes to `dist/`:
+The script builds the page from `site/` (or a custom local checkout via `NT_SITE_DIR=/path/to/nt.xdan.cc npm run package`), adds the manifest and icons, and writes to `dist/`:
 
 - `chrome/` and `nt-newtab-chrome-<version>.zip`
 - `firefox/` and `nt-newtab-firefox-<version>.xpi`
