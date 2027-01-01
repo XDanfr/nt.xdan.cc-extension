@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "nt.xdan.cc New Tab",
   "short_name": "New Tab",
-  "description": "A clean, customisable Material 3 Expressive new tab page from nt.xdan.cc. Works offline.",
-  "version": "1.0.1",
+  "description": "A Material 3 Expressive new tab page from nt.xdan.cc with dynamic themes, morphing clocks, widgets, and a command palette. Works offline.",
+  "version": "1.1.0",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
@@ -25,6 +25,8 @@
     }
   },
   "optional_host_permissions": [
-    "https://suggestqueries.google.com/*"
+    "https://suggestqueries.google.com/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
   ]
 }
