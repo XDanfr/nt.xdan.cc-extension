@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const src = resolve(root, "src");
-const site = resolve(root, "site");
+const site = process.env.NT_SITE_DIR ? resolve(process.env.NT_SITE_DIR) : resolve(root, "site");
 const dist = resolve(root, "dist");
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, stdio: "inherit" });
 
